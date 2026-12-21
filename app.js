@@ -211,6 +211,7 @@
     plan.clientScript = injectClientMonetization(plan);
 
     plan.worldScript = buildWorld(plan, idea, flags, mainTheme);
+    plan.allInOne = buildAllInOne(plan);
     return plan;
   }
 
@@ -2194,6 +2195,53 @@ end
     return s;
   }
 
+  function buildAllInOne(plan) {
+    return `-- ============================================================
+-- ${plan.name} | ALL-IN-ONE SETUP
+-- ============================================================
+-- FULLY READY SETUP (do these in order):
+--
+-- STEP 1 (MAP + PROPS + ASSETS)  — RUN IN EDIT MODE
+--   - Open View > Command Bar in Roblox Studio
+--   - Paste the "MAP & ASSETS" script (from the Map & assets tab) into Command Bar and press Enter
+--   - This builds the full map/props/assets into Workspace/GeneratedMap
+--
+-- STEP 2 (SERVER GAME LOGIC)
+--   - Insert a Script in ServerScriptService
+--   - Open it, select all, paste the "Server script"
+--
+-- STEP 3 (CLIENT UI/CONTROLS)
+--   - Insert a LocalScript in StarterPlayer > StarterPlayerScripts
+--   - Open it, select all, paste the "Local script"
+--
+-- STEP 4 (PLAY)
+--   - Press Play to test
+--   - Replace placeholder Game Pass / Dev Product IDs with your real Roblox IDs
+--
+-- TIP: Make changes in EDIT MODE (not during Play), or they will disappear when you stop.
+-- ============================================================
+
+-- =========================
+-- MAP & ASSETS (Command Bar)
+-- =========================
+${plan.worldScript}
+
+-- =========================
+-- SERVER SCRIPT (paste into ServerScriptService > Script)
+-- =========================
+--[[
+${plan.serverScript}
+]]
+
+-- =========================
+-- CLIENT SCRIPT (paste into StarterPlayer > StarterPlayerScripts > LocalScript)
+-- =========================
+--[[
+${plan.clientScript}
+]]
+`;
+  }
+
   function injectClientMonetization(plan) {
     let s = plan.clientScript || '';
     const shop = monetizationClientLua(plan);
@@ -2714,9 +2762,12 @@ makeSign("${name}", Vector3.new(0, 10, -90), map)
     } else if (currentTab === 'client') {
       codeFileName.textContent = 'StarterPlayerScripts/GameClient.lua';
       codeBlock.textContent = currentPlan.clientScript;
-    } else {
+    } else if (currentTab === 'world') {
       codeFileName.textContent = 'ServerScriptService/BuildWorld.lua  (run once, then disable/delete)';
       codeBlock.textContent = currentPlan.worldScript;
+    } else {
+      codeFileName.textContent = 'ALL-IN-ONE SETUP (follow steps below)';
+      codeBlock.textContent = currentPlan.allInOne || buildAllInOne(currentPlan);
     }
   }
 
