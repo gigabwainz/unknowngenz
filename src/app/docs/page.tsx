@@ -19,7 +19,7 @@ export default function DocsPage() {
         <div className="mt-8 space-y-6 text-zinc-300 leading-8">
           <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
             <h2 className="text-xl font-semibold text-white">1. Generate a game</h2>
-            <p className="mt-2 text-sm text-zinc-400">Open the Generator, pick a genre/preset, describe your game, and click Generate. The backend generates a real Roblox project structure with Lua scripts.</p>
+            <p className="mt-2 text-sm text-zinc-400">Open the Generator, pick a genre/preset, describe your game, and click Generate. The app generates a real Roblox project structure with Lua scripts in your browser.</p>
           </section>
           <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
             <h2 className="text-xl font-semibold text-white">2. Download the ZIP</h2>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import JSZip from "jszip";
 
 export default function DashboardPage() {
   const [games, setGames] = useState<any[]>([]);
@@ -15,9 +16,11 @@ export default function DashboardPage() {
   }
 
   async function download(project: any) {
-    const res = await fetch("/api/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ project }) });
-    if (!res.ok) return;
-    const blob = await res.blob();
+    const zip = new JSZip();
+    for (const file of project.files || []) {
+      zip.file(file.path, file.content);
+    }
+    const blob = await zip.generateAsync({ type: "blob" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

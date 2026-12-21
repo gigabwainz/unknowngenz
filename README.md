@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VIRAL GAME STUDIO
 
-## Getting Started
+AI-powered Roblox game project generator (Next.js static export).
 
-First, run the development server:
+## What it does
+- Premium web UI for generating Roblox game projects
+- Genre/preset-based generator
+- Generates real Lua/Luau starter scripts (server/client/data/remotes/map builder)
+- Exports a downloadable ZIP project
+- Saves generated projects locally in browser (My Games)
 
+## Local dev
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
+Open http://localhost:3000/unknowngenz/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build (static export for GitHub Pages)
+```bash
+pnpm build
+```
+Output is generated in `out/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to GitHub Pages
+1. Push this repo to GitHub.
+2. In GitHub repo settings: **Pages** → Source: **GitHub Actions** (recommended) or deploy the `out/` folder.
+3. If using project pages, the site will be at `https://YOUR_USERNAME.github.io/unknowngenz/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Note: This static version runs generation/export in the browser (no backend required).

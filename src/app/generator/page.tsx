@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import JSZip from "jszip";
+import { generateProject } from "@/lib/generator";
 
 const GENRES = [
   { id: "simulator", label: "Simulator" },
@@ -52,18 +54,13 @@ export default function GeneratorPage() {
     setError(null);
     setProject(null);
     try {
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, genre, description, theme, maxPlayers, difficulty, multiplayer: true }),
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Generation failed");
-      setProject(data.project);
-      setSelectedFile(data.project.files?.[0]?.path || "");
+      // Client-side generation (static/GitHub Pages compatible)
+      const p = generateProject({ name, genre: genre as any, description, theme, maxPlayers, difficulty: difficulty as any, multiplayer: true });
+      setProject(p);
+      setSelectedFile(p.files?.[0]?.path || "");
       // save to local "My Games"
       const saved = JSON.parse(localStorage.getItem("vgs_games") || "[]");
-      saved.unshift({ id: data.project.id, name: data.project.config.name, genre: data.project.config.genre, createdAt: data.project.createdAt, project: data.project });
+      saved.unshift({ id: p.id, name: p.config.name, genre: p.config.genre, createdAt: p.createdAt, project: p });
       localStorage.setItem("vgs_games", JSON.stringify(saved.slice(0, 20)));
     } catch (e: any) {
       setError(e.message || "Something went wrong");
@@ -74,19 +71,21 @@ export default function GeneratorPage() {
 
   async function downloadZip() {
     if (!project) return;
-    const res = await fetch("/api/export", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ project }),
-    });
-    if (!res.ok) { setError("Export failed"); return; }
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${(project.config?.name || "game").replace(/[^A-Za-z0-9_-]/g, "_")}_roblox_project.zip`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const zip = new JSZip();
+      for (const file of project.files) {
+        zip.file(file.path, file.content);
+      }
+      const blob = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(project.config?.name || "game").replace(/[^A-Za-z0-9_-]/g, "_")}_roblox_project.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setError("Export failed");
+    }
   }
 
   function applyPreset(p: any) {
