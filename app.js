@@ -1,5 +1,5 @@
 /**
- * Rebirth (free remake) - client-side game generator
+ * UnknownGenz - client-side viral Roblox game generator
  * Generates a viral Roblox game blueprint + starter Lua scripts from a prompt.
  */
 
