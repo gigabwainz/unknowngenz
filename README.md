@@ -10,14 +10,3 @@ It creates:
   - Client script (`StarterPlayerScripts`)
   - Map & assets builder script (run once to generate map/models/assets)
 
-## Run locally
-
-```bash
-python3 -m http.server 8080 --bind 127.0.0.1
-```
-
-Open http://127.0.0.1:8080
-
-## Share
-
-For sharing with friends over the internet, deploy this folder as a static site (GitHub Pages / Netlify / Cloudflare Pages).
