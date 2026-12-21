@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebirth — Build viral Roblox games for free</title>
+  <meta name="description" content="Describe your Roblox game idea in plain English. Rebirth generates a viral-ready game plan, scripts, and systems — free, no credits, no cap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="9" fill="#B6F09C"/>
+          <path d="M10 21.5C10 16.5 12.2 13 16.5 10.5C18.2 12.2 19.5 14 20.2 16C20.9 18 21 19.8 20.5 21.5H10Z" fill="#12301A"/>
+          <path d="M14 21.5C14 18.8 15 16.8 17 15.2C17.9 16.3 18.5 17.6 18.7 19C18.9 20 18.8 20.9 18.5 21.5H14Z" fill="#7EDC6A"/>
+        </svg>
+      </span>
+      <span class="brand-name">rebirth</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#examples">Examples</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-pill" href="https://discord.gg/RvJMuMnkHf" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#how">How it works</a>
+    <a href="#examples">Examples</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://discord.gg/RvJMuMnkHf" target="_blank" rel="noopener">Community</a>
+  </div>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <p class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Free forever. No credits. No cap.
+      </p>
+      <h1 class="hero-title">
+        What Roblox game<br><span class="hero-title-accent">will you build today?</span>
+      </h1>
+      <p class="hero-sub">
+        No scripting needed. Just say what you want to make. Rebirth turns your idea into a viral-ready game plan, core systems, and Roblox scripts — instantly.
+      </p>
+
+      <div class="prompt-card" id="promptCard">
+        <div class="prompt-top">
+          <div class="prompt-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="prompt-label">your game idea</span>
+        </div>
+        <textarea id="ideaInput" class="prompt-input" rows="3" placeholder="make a simulator where you hatch pets, unlock new worlds, and rebirth for multipliers..." spellcheck="false"></textarea>
+        <div class="prompt-bottom">
+          <div class="prompt-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>be specific — genre, mechanics, vibe</span>
+          </div>
+          <button class="build-btn" id="buildBtn">
+            <span class="build-btn-text">build it</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="suggestions" aria-label="Example ideas">
+        <span class="suggestions-label">Try:</span>
+        <button class="chip" data-idea="make a pet simulator where you hatch eggs, collect rare pets, unlock islands, and rebirth for huge multipliers">Pet simulator</button>
+        <button class="chip" data-idea="make a tycoon where players build a pizza factory, upgrade machines, hire workers, and compete on leaderboards">Tycoon</button>
+        <button class="chip" data-idea="make a horror survival game in an abandoned hospital where players solve puzzles, avoid a monster, and escape before time runs out">Horror escape</button>
+        <button class="chip" data-idea="make an obby with 50 stages, checkpoints, a timer, and troll traps that players can buy skips for">Obby</button>
+      </div>
+
+      <div class="suggestions viral-genres" aria-label="Viral genres">
+        <span class="suggestions-label">Viral genres:</span>
+        <button class="chip" data-idea="make a brainrot steal game where players buy memes, steal from other players' bases, upgrade defenses, and rebirth for more income">Steal/Brainrot</button>
+        <button class="chip" data-idea="make an RNG luck game where players roll for ultra-rare auras, craft luck boosts, show off rare pulls, and trade with friends">RNG / Luck</button>
+        <button class="chip" data-idea="make a tower defense game where players summon units, merge them, defend waves, unlock new maps, and earn gems for upgrades">Tower Defense</button>
+        <button class="chip" data-idea="make a clicker simulator where players tap for power, hatch OP pets, unlock worlds, and climb leaderboards with rebirth multipliers">Clicker Sim</button>
+        <button class="chip" data-idea="make a roleplay hangout game where players claim a house, collect items, do jobs, show off rare pets, and host friends">Hangout RP</button>
+        <button class="chip" data-idea="make a survival obby disaster game where random disasters hit each round and players compete to be the last one standing">Disaster Survival</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">free to use</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">generations</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">&lt;30s</span>
+          <span class="stat-label">idea to playable plan</span>
+        </div>
+      </div>
+    </section>
+    <!-- GENERATOR OUTPUT -->
+    <section class="output-section" id="outputSection" aria-live="polite">
+      <div class="output-shell" id="outputShell">
+        <div class="output-header">
+          <div class="output-header-left">
+            <div class="output-status-dot" id="statusDot"></div>
+            <div>
+              <p class="output-eyebrow" id="outputEyebrow">Ready to build</p>
+              <h2 class="output-title" id="outputTitle">Your game will appear here</h2>
+            </div>
+          </div>
+          <button class="ghost-btn" id="resetBtn" type="button" title="Start over">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>New idea</span>
+          </button>
+        </div>
+
+        <!-- Build steps / progress -->
+        <div class="build-steps" id="buildSteps">
+          <div class="build-step" data-step="idea">
+            <div class="build-step-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/><path d="M10 17v4"/><path d="M14 17v4"/></svg>
+            </div>
+            <span class="build-step-label">Idea</span>
+            <span class="build-step-state" id="state-idea">waiting</span>
+          </div>
+          <div class="build-step-connector"></div>
+          <div class="build-step" data-step="design">
+            <div class="build-step-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <span class="build-step-label">Design</span>
+            <span class="build-step-state" id="state-design">waiting</span>
+          </div>
+          <div class="build-step-connector"></div>
+          <div class="build-step" data-step="script">
+            <div class="build-step-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="4" x2="11" y2="20"/></svg>
+            </div>
+            <span class="build-step-label">Scripts</span>
+            <span class="build-step-state" id="state-script">waiting</span>
+          </div>
+          <div class="build-step-connector"></div>
+          <div class="build-step" data-step="polish">
+            <div class="build-step-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6 6.1.9-4.5 4.3 1.1 6.2-5.6-3.1-5.6 3.1 1.1-6.2L3 8.9 9.1 8z"/></svg>
+            </div>
+            <span class="build-step-label">Viral polish</span>
+            <span class="build-step-state" id="state-polish">waiting</span>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="output-body" id="outputBody">
+          <div class="output-placeholder" id="outputPlaceholder">
+            <div class="placeholder-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <p class="placeholder-title">Describe your idea above and hit <span class="inline-pill">build it</span></p>
+            <p class="placeholder-sub">You'll get a viral game concept, core loop, monetization plan, and ready-to-paste Roblox Lua scripts. Free.</p>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <div class="result-grid">
+              <div class="result-card result-card-main">
+                <p class="card-tag">Game concept</p>
+                <h3 class="game-name" id="gameName"></h3>
+                <p class="game-pitch" id="gamePitch"></p>
+                <div class="genre-row" id="genreRow"></div>
+              </div>
+
+              <div class="result-card">
+                <p class="card-tag">Viral hook</p>
+                <p class="card-text" id="viralHook"></p>
+                <ul class="hook-list" id="hookList"></ul>
+              </div>
+
+              <div class="result-card">
+                <p class="card-tag">Core loop</p>
+                <ol class="loop-list" id="loopList"></ol>
+              </div>
+
+              <div class="result-card">
+                <p class="card-tag">Monetization</p>
+                <ul class="money-list" id="moneyList"></ul>
+              </div>
+            </div>
+
+            <div class="result-card" style="margin-bottom:20px;">
+              <p class="card-tag">Paid items (Robux) — wired into scripts</p>
+              <p class="card-text" style="margin-bottom:12px;">These are included in the generated scripts with MarketplaceService prompts/receipts. Replace the placeholder IDs with your real Game Pass / Developer Product IDs in Roblox.</p>
+              <div class="paid-items" id="paidItems"></div>
+            </div>
+
+            <div class="scripts-block">
+              <div class="scripts-header">
+                <div>
+                  <p class="card-tag">Roblox scripts</p>
+                  <p class="scripts-sub">Paste these into Roblox Studio. Server script goes in <code>ServerScriptService</code>, local script in <code>StarterPlayerScripts</code>, and the map builder in <code>ServerScriptService</code> (run once) to generate the map, models, and assets.</p>
+                </div>
+                <div class="scripts-tabs">
+                  <button class="tab active" data-tab="server">Server script</button>
+                  <button class="tab" data-tab="client">Local script</button>
+                  <button class="tab" data-tab="world">Map & assets</button>
+                </div>
+              </div>
+              <div class="code-wrap">
+                <div class="code-top">
+                  <span class="code-file" id="codeFileName">ServerScriptService/GameServer.lua</span>
+                  <button class="copy-btn" id="copyBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <pre class="code-block"><code id="codeBlock"></code></pre>
+              </div>
+              <p class="scripts-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                This is a solid starter foundation tuned to your idea. Tweak values, add your assets, and build on top in Roblox Studio. No credits charged — ever.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>How it works</p>
+        <h2 class="section-title">From idea to playable.<br><span class="muted">In one prompt.</span></h2>
+        <p class="section-sub">Rebirth breaks your idea into the systems that make Roblox games fun, replayable, and shareable.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Describe it</h3>
+          <p>Tell Rebirth what you want in plain English. "A pet sim with rebirths" is enough. The more detail, the better.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.9 6 6.1.9-4.5 4.3 1.1 6.2-5.6-3.1-5.6 3.1 1.1-6.2L3 8.9 9.1 8z"/></svg>
+          </div>
+          <h3>Get the viral blueprint</h3>
+          <p>Rebirth maps out the core loop, progression, and the hooks that make players invite friends and come back.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="4" x2="11" y2="20"/></svg>
+          </div>
+          <h3>Ship the scripts</h3>
+          <p>Copy ready-to-paste Lua scripts into Roblox Studio. Tweak, playtest, and publish. No scripting degree required.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE BANNER (replaces credits/pricing) -->
+    <section class="free-banner">
+      <div class="free-banner-inner">
+        <div class="free-banner-left">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>No catch</p>
+          <h2 class="section-title">Everything is free.<br><span class="muted">Seriously.</span></h2>
+          <p class="section-sub" style="margin-bottom:0;">No credits. No usage limits. No "upgrade to unlock". Generate as many game ideas and scripts as you want.</p>
+        </div>
+        <div class="free-banner-cards">
+          <div class="free-card">
+            <span class="free-card-old">1 credit</span>
+            <span class="free-card-new">FREE</span>
+            <span class="free-card-label">bug fix</span>
+          </div>
+          <div class="free-card">
+            <span class="free-card-old">1 credit</span>
+            <span class="free-card-new">FREE</span>
+            <span class="free-card-label">new feature</span>
+          </div>
+          <div class="free-card accent">
+            <span class="free-card-old">1 credit</span>
+            <span class="free-card-new">FREE</span>
+            <span class="free-card-label">whole game</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAMPLES -->
+    <section class="section" id="examples">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Built with Rebirth</p>
+        <h2 class="section-title">Ideas that actually<br><span class="muted">go viral on Roblox.</span></h2>
+        <p class="section-sub">Click one to load it into the builder.</p>
+      </div>
+
+      <div class="examples-grid">
+        <button class="example-card" data-idea="make a simulator where you click to get strength, fight other players in an arena, unlock new worlds, and rebirth for multipliers with pets that boost your power">
+          <div class="example-top">
+            <span class="example-genre">Simulator</span>
+            <span class="example-arrow">↗</span>
+          </div>
+          <h3>Strength Simulator</h3>
+          <p>Click, train, fight, rebirth. The classic loop that prints concurrent players.</p>
+          <div class="example-tags"><span>Pets</span><span>Rebirths</span><span>PvP</span></div>
+        </button>
+        <button class="example-card" data-idea="make a tycoon where players build a burger restaurant, unlock new equipment, hire NPC workers, serve customers, and expand to bigger locations with rebirth bonuses">
+          <div class="example-top">
+            <span class="example-genre">Tycoon</span>
+            <span class="example-arrow">↗</span>
+          </div>
+          <h3>Burger Tycoon</h3>
+          <p>Build, upgrade, expand. Satisfying progression with a social flex.</p>
+          <div class="example-tags"><span>Upgrades</span><span>NPCs</span><span>Rebirths</span></div>
+        </button>
+        <button class="example-card" data-idea="make a survival game where players are on a shrinking island, collect resources, craft weapons, and fight to be the last one standing with rounds and a win streak system">
+          <div class="example-top">
+            <span class="example-genre">Survival</span>
+            <span class="example-arrow">↗</span>
+          </div>
+          <h3>Island Survival</h3>
+          <p>Last one standing. High stakes, fast rounds, instant replayability.</p>
+          <div class="example-tags"><span>Rounds</span><span>Crafting</span><span>PvP</span></div>
+        </button>
+        <button class="example-card" data-idea="make an obby tower with 100 stages, checkpoints every 10 stages, a timer leaderboard, troll buttons, and gamepasses for skips and gravity coil">
+          <div class="example-top">
+            <span class="example-genre">Obby</span>
+            <span class="example-arrow">↗</span>
+          </div>
+          <h3>Tower of Trolls</h3>
+          <p>Rage-bait levels players love to hate (and share clips of).</p>
+          <div class="example-tags"><span>Stages</span><span>Timer</span><span>Skips</span></div>
+        </button>
+        <button class="example-card" data-idea="make a horror game where players explore a dark maze with a monster chasing them, collect keys to unlock doors, revive teammates, and escape before the timer ends">
+          <div class="example-top">
+            <span class="example-genre">Horror</span>
+            <span class="example-arrow">↗</span>
+          </div>
+          <h3>Midnight Maze</h3>
+          <p>Tension, jump scares, and teamwork. Perfect for clips and streams.</p>
+          <div class="example-tags"><span>Co-op</span><span>Escape</span><span>Monster</span></div>
+        </button>
+        <button class="example-card" data-idea="make a roleplay game where players run a cafe, take orders, cook food, serve customers, earn money, customize their cafe, and hire other players as staff">
+          <div class="example-top">
+            <span class="example-genre">Roleplay</span>
+            <span class="example-arrow">↗</span>
+          </div>
+          <h3>Cafe Roleplay</h3>
+          <p>Cozy social gameplay with jobs, progression, and player interaction.</p>
+          <div class="example-tags"><span>Jobs</span><span>Social</span><span>Customize</span></div>
+        </button>
+      </div>
+    </section>
+    <!-- WHY VIRAL -->
+    <section class="section section-dark" id="why">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Built for virality</p>
+        <h2 class="section-title">Not just code.<br><span class="muted">A game people actually play.</span></h2>
+        <p class="section-sub">Rebirth bakes in the mechanics that drive retention, sharing, and Robux.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Built-in share loops</h3>
+          <p>Friend invites, group rewards, and moments players want to clip and post.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Progression that hooks</h3>
+          <p>Rebirths, unlocks, and milestones tuned for that "one more round" feeling.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Fast to first playable</h3>
+          <p>Go from a sentence to a working foundation in seconds, not weeks.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Monetization-ready</h3>
+          <p>Gamepasses and dev products planned in from the start, the fair way.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>FAQ</p>
+          <h2 class="section-title">Questions,<br><span class="muted">answered.</span></h2>
+        </div>
+        <p class="section-sub" style="margin:0; max-width:340px;">Everything you need to know before you build your first game.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Do I need to know how to script?</span>
+            <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <p>No. Rebirth is built for beginners and experienced devs alike. Describe your idea, get scripts you can paste straight into Roblox Studio, then tweak as you learn. It's a great way to ship while you pick up Lua.</p>
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Is it actually free?</span>
+            <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <p>Yes. No credits, no paywall, no "5 free then pay" trap. Generate as many game plans and scripts as you want. The whole point of this remake is to make building accessible to everyone.</p>
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>What do I get when I hit "build it"?</span>
+            <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <p>A complete game blueprint: a catchy name and pitch, the viral hook, a core gameplay loop, a monetization plan, and ready-to-paste Roblox Lua scripts (server + client + a map/assets builder) tailored to your idea. You can drop them into Roblox Studio and start playtesting.</p>
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Can I use it for an existing project?</span>
+            <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <p>Absolutely. Describe the feature or system you want to add — "add a rebirth system with multipliers" or "add a pet hatching system" — and use the generated scripts as a starting point inside your existing place.</p>
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>How do I put the scripts in Roblox Studio?</span>
+            <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <p>Open Roblox Studio and create three scripts: (1) a <strong>Script</strong> in <strong>ServerScriptService</strong> for the server code, (2) a <strong>LocalScript</strong> in <strong>StarterPlayer &gt; StarterPlayerScripts</strong> for the client code, and (3) a <strong>Script</strong> in <strong>ServerScriptService</strong> for the <strong>Map &amp; assets</strong> builder. Run the map builder once (press Play) to generate the map/models/assets, then stop and disable/delete that builder script. Hit Play again to test the full game.</p>
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>What makes a Roblox game go viral?</span>
+            <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <p>A tight core loop, visible progression, social pressure (friends playing = FOMO), and moments worth clipping. Rebirth builds those into every blueprint so you're not just making a game — you're making one people share.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="final-cta-inner">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Ready when you are</p>
+        <h2 class="final-cta-title">Still thinking?<br>Just type it.</h2>
+        <p class="final-cta-sub">Describe your Roblox game idea. Rebirth takes it from there. Free, forever.</p>
+        <button class="build-btn build-btn-lg" id="scrollToBuilder">
+          <span class="build-btn-text">Start building</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="9" fill="#B6F09C"/>
+              <path d="M10 21.5C10 16.5 12.2 13 16.5 10.5C18.2 12.2 19.5 14 20.2 16C20.9 18 21 19.8 20.5 21.5H10Z" fill="#12301A"/>
+              <path d="M14 21.5C14 18.8 15 16.8 17 15.2C17.9 16.3 18.5 17.6 18.7 19C18.9 20 18.8 20.9 18.5 21.5H14Z" fill="#7EDC6A"/>
+            </svg>
+          </span>
+          <span class="brand-name">rebirth</span>
+        </div>
+        <p class="footer-tag">the free AI that builds Roblox games for you</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <a href="#how">How it works</a>
+          <a href="#examples">Examples</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Community</p>
+          <a href="https://discord.gg/RvJMuMnkHf" target="_blank" rel="noopener">Discord</a>
+          <a href="https://x.com/UseRebirthAI" target="_blank" rel="noopener">X</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Note</p>
+          <p class="footer-note">A free, fan-made remake inspired by <a href="https://userebirth.com" target="_blank" rel="noopener">userebirth.com</a>. Not affiliated with the original Rebirth.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rebirth (free remake)</span>
+      <span class="footer-bottom-right">built for builders</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
