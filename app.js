@@ -109,7 +109,7 @@
       { key: 'shooting',  test: /shooter|gun|fps|shoot|weapon|blaster|pvp arena/, defaultName: 'Blaster Arena' },
       { key: 'roleplay',  test: /roleplay|\brp\b|cafe|school|city|life|job|adopt|hangout/, defaultName: 'Dream Life RP' },
       { key: 'fighting',  test: /fight|battleground|combat|sword|ninja|warrior|arena/, defaultName: 'Battle Arena' },
-      { key: 'simulator', test: /simulator|\bsim\b|click|clicker|hatch|pet|rebirth|collect.*(coin|gem|power)|rng|luck|aura|roll|tower defense|td|merge|summon/, defaultName: 'Power Simulator' },
+      { key: 'simulator', test: /simulator|\bsim\b|click|clicker|hatch|pet|prestige|collect.*(coin|gem|power)|rng|luck|aura|roll|tower defense|td|merge|summon/, defaultName: 'Power Simulator' },
     ];
     for (const r of rules) {
       if (r.test.test(s)) return r;
@@ -126,7 +126,7 @@
     const s = idea.toLowerCase();
     return {
       pets: /pet|hatch|egg|companion/.test(s),
-      rebirth: /rebirth|prestige|reset/.test(s),
+      prestige: /prestige|prestige|reset/.test(s),
       pvp: /pvp|fight|battle|arena|kill/.test(s),
       tycoon: /tycoon|factory|upgrade|machine|worker|hire/.test(s),
       obby: /obby|stage|parkour|jump|checkpoint/.test(s),
@@ -183,7 +183,7 @@
 
     // If user mentioned specific extras not covered, weave them in
     if (flags.pets && !plan.tags.includes('Pets')) plan.tags.push('Pets');
-    if (flags.rebirth && !plan.tags.includes('Rebirths')) plan.tags.push('Rebirths');
+    if (flags.prestige && !plan.tags.includes('Prestiges')) plan.tags.push('Prestiges');
     if (flags.pvp && !plan.tags.includes('PvP')) plan.tags.push('PvP');
     if (flags.trading && !plan.hooks.some(h => h.toLowerCase().includes('trad'))) {
       plan.hooks.push('Trading lets players flex rare items and brings friends in to compare collections.');
@@ -251,12 +251,12 @@
       ];
       plan.tags = ['Tower Defense', 'Units', 'Waves', 'Upgrades'];
     } else {
-      plan.pitch = `A ${themeWord.toLowerCase()}-themed simulator where players ${action} to earn ${currency.toLowerCase()}, unlock new zones, and chase bigger multipliers. Simple to learn, addictive to master — built for "one more rebirth" sessions.`;
+      plan.pitch = `A ${themeWord.toLowerCase()}-themed simulator where players ${action} to earn ${currency.toLowerCase()}, unlock new zones, and chase bigger multipliers. Simple to learn, addictive to master — built for "one more prestige" sessions.`;
     }
-    if (!plan.viralHook) plan.viralHook = `The ${currency.toLowerCase()} number goes up fast, and every rebirth makes the next run feel insanely powerful.`;
+    if (!plan.viralHook) plan.viralHook = `The ${currency.toLowerCase()} number goes up fast, and every prestige makes the next run feel insanely powerful.`;
     if (!plan.hooks.length) plan.hooks = [
       `Big number pops and satisfying feedback on every ${action} — perfect for short-form clips.`,
-      `Rebirths reset progress but multiply gains, so players always have a fresh goal within reach.`,
+      `Prestiges reset progress but multiply gains, so players always have a fresh goal within reach.`,
       `New zones/worlds unlock visibly, giving players something to flex and friends something to chase.`,
       `Leaderboards + rare rewards create social pressure and replayability.`
     ];
@@ -264,7 +264,7 @@
       `${titleCase(action)} to earn ${currency.toLowerCase()}.`,
       `Spend ${currency.toLowerCase()} on upgrades and unlocks.`,
       `Hatch/buy boosts or pets to multiply gains.`,
-      `Rebirth for permanent multipliers and new zones.`,
+      `Prestige for permanent multipliers and new zones.`,
       `Show off progress, compete on leaderboards, repeat.`
     ];
     if (!plan.monetization.length) plan.monetization = [
@@ -273,7 +273,7 @@
       `Dev product: +500 ${currency} boost (49 Robux) — cheap impulse buy for new players.`,
       `Dev product: Lucky Egg / Rare Boost (99 Robux) — a fun gamble moment.`
     ];
-    if (!plan.tags.length) plan.tags = ['Simulator', 'Progression', 'Leaderstats', 'Rebirths'];
+    if (!plan.tags.length) plan.tags = ['Simulator', 'Progression', 'Leaderstats', 'Prestiges'];
 
     plan.serverScript = `-- ServerScriptService/GameServer.lua
 -- ${plan.name} | Core server logic
@@ -299,24 +299,24 @@ local function makeRemote(name)
 end
 
 local ActionEvent = makeRemote("Action")        -- client -> server: do the main action
-local RebirthEvent = makeRemote("Rebirth")      -- client -> server: request rebirth
+local PrestigeEvent = makeRemote("Prestige")      -- client -> server: request prestige
 local UpdateEvent  = makeRemote("Update")       -- server -> client: push stats
 
 local DEFAULTS = {
 \t${currency} = 0,
-\tRebirths = 0,
+\tPrestiges = 0,
 \tMultiplier = 1,
 \tBest = 0,
 }
 
-local function getMultiplier(rebirths)
-\t-- Each rebirth gives +50% multiplier (tweak to taste)
-\treturn 1 + (rebirths * 0.5)
+local function getMultiplier(prestiges)
+\t-- Each prestige gives +50% multiplier (tweak to taste)
+\treturn 1 + (prestiges * 0.5)
 end
 
-local function rebirthCost(rebirths)
-\t-- Cost scales up. Early rebirths are quick to hook players.
-\treturn math.floor(100 * ((rebirths + 1) ^ 1.6))
+local function prestigeCost(prestiges)
+\t-- Cost scales up. Early prestiges are quick to hook players.
+\treturn math.floor(100 * ((prestiges + 1) ^ 1.6))
 end
 
 local function loadData(player)
@@ -353,10 +353,10 @@ local function setupLeaderstats(player, data)
 \tcurrencyVal.Value = data.${currency}
 \tcurrencyVal.Parent = ls
 
-\tlocal rebirthVal = Instance.new("IntValue")
-\trebirthVal.Name = "Rebirths"
-\trebirthVal.Value = data.Rebirths
-\trebirthVal.Parent = ls
+\tlocal prestigeVal = Instance.new("IntValue")
+\tprestigeVal.Name = "Prestiges"
+\tprestigeVal.Value = data.Prestiges
+\tprestigeVal.Parent = ls
 
 \treturn ls
 end
@@ -367,21 +367,21 @@ local function sync(player)
 \tlocal ls = player:FindFirstChild("leaderstats")
 \tif ls then
 \t\tlocal c = ls:FindFirstChild("${currency}")
-\t\tlocal r = ls:FindFirstChild("Rebirths")
+\t\tlocal r = ls:FindFirstChild("Prestiges")
 \t\tif c then c.Value = data.${currency} end
-\t\tif r then r.Value = data.Rebirths end
+\t\tif r then r.Value = data.Prestiges end
 \tend
 \tUpdateEvent:FireClient(player, {
 \t\t${currency} = data.${currency},
-\t\tRebirths = data.Rebirths,
+\t\tPrestiges = data.Prestiges,
 \t\tMultiplier = data.Multiplier,
-\t\tNextRebirthCost = rebirthCost(data.Rebirths),
+\t\tNextPrestigeCost = prestigeCost(data.Prestiges),
 \t})
 end
 
 Players.PlayerAdded:Connect(function(player)
 \tlocal data = loadData(player)
-\tdata.Multiplier = getMultiplier(data.Rebirths)
+\tdata.Multiplier = getMultiplier(data.Prestiges)
 \tsession[player] = data
 \tsetupLeaderstats(player, data)
 \t-- Small delay so client listeners are ready
@@ -416,20 +416,20 @@ ActionEvent.OnServerEvent:Connect(function(player)
 \tsync(player)
 end)
 
-RebirthEvent.OnServerEvent:Connect(function(player)
+PrestigeEvent.OnServerEvent:Connect(function(player)
 \tlocal data = session[player]
 \tif not data then return end
 
-\tlocal cost = rebirthCost(data.Rebirths)
+\tlocal cost = prestigeCost(data.Prestiges)
 \tif data.${currency} < cost then
 \t\t-- Not enough: tell client
-\t\tUpdateEvent:FireClient(player, { Error = "Need " .. cost .. " ${currency.toLowerCase()} to rebirth!" })
+\t\tUpdateEvent:FireClient(player, { Error = "Need " .. cost .. " ${currency.toLowerCase()} to prestige!" })
 \t\treturn
 \tend
 
-\tdata.Rebirths = data.Rebirths + 1
+\tdata.Prestiges = data.Prestiges + 1
 \tdata.${currency} = 0
-\tdata.Multiplier = getMultiplier(data.Rebirths)
+\tdata.Multiplier = getMultiplier(data.Prestiges)
 \tsync(player)
 end)
 
@@ -466,10 +466,10 @@ local playerGui = player:WaitForChild("PlayerGui")
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local ActionEvent = remotes:WaitForChild("Action")
-local RebirthEvent = remotes:WaitForChild("Rebirth")
+local PrestigeEvent = remotes:WaitForChild("Prestige")
 local UpdateEvent = remotes:WaitForChild("Update")
 
-local state = { ${currency} = 0, Rebirths = 0, Multiplier = 1, NextRebirthCost = 100 }
+local state = { ${currency} = 0, Prestiges = 0, Multiplier = 1, NextPrestigeCost = 100 }
 
 -- Simple UI
 local screen = Instance.new("ScreenGui")
@@ -504,7 +504,7 @@ local statsLabel = Instance.new("TextLabel")
 statsLabel.Size = UDim2.new(1, -24, 0, 52)
 statsLabel.Position = UDim2.new(0, 12, 0, 44)
 statsLabel.BackgroundTransparency = 1
-statsLabel.Text = "${currency}: 0\\nRebirths: 0 (x1)"
+statsLabel.Text = "${currency}: 0\\nPrestiges: 0 (x1)"
 statsLabel.TextColor3 = Color3.fromRGB(230, 240, 232)
 statsLabel.Font = Enum.Font.GothamMedium
 statsLabel.TextSize = 14
@@ -528,19 +528,19 @@ local function makeButton(text, y, color)
 end
 
 local actionBtn = makeButton("${titleCase(action)} (+1 ${currency.toLowerCase()})", 100, Color3.fromRGB(182, 240, 156))
-local rebirthBtn = makeButton("Rebirth (cost: 100)", 142, Color3.fromRGB(140, 200, 170))
+local prestigeBtn = makeButton("Prestige (cost: 100)", 142, Color3.fromRGB(140, 200, 170))
 
 local function render()
-\tstatsLabel.Text = string.format("${currency}: %d\\nRebirths: %d (x%.1f multiplier)", state.${currency} or 0, state.Rebirths or 0, state.Multiplier or 1)
-\trebirthBtn.Text = string.format("Rebirth (cost: %d)", state.NextRebirthCost or 100)
+\tstatsLabel.Text = string.format("${currency}: %d\\nPrestiges: %d (x%.1f multiplier)", state.${currency} or 0, state.Prestiges or 0, state.Multiplier or 1)
+\tprestigeBtn.Text = string.format("Prestige (cost: %d)", state.NextPrestigeCost or 100)
 end
 
 actionBtn.MouseButton1Click:Connect(function()
 \tActionEvent:FireServer()
 end)
 
-rebirthBtn.MouseButton1Click:Connect(function()
-\tRebirthEvent:FireServer()
+prestigeBtn.MouseButton1Click:Connect(function()
+\tPrestigeEvent:FireServer()
 end)
 
 -- Optional: press E to ${action}
@@ -570,14 +570,14 @@ print("[${plan.name}] Client ready. Press E or click the button to ${action}!")`
     plan.hooks = [
       `Visible base growth gives a constant sense of progress and a great "before/after" clip.`,
       `Tier unlocks create natural goals: "just one more upgrade."`,
-      `Rebirth/expand mechanics let players restart stronger and chase bigger bases.`,
+      `Prestige/expand mechanics let players restart stronger and chase bigger bases.`,
       `Leaderboards and visiting friends' bases add social flex and competition.`
     ];
     plan.loop = [
       `Claim a plot and start generating cash.`,
       `Buy droppers/upgrades to increase income.`,
       `Unlock new areas and better machines.`,
-      `Rebirth for multipliers and prestige items.`,
+      `Prestige for multipliers and prestige items.`,
       `Show off your base and compete with friends.`
     ];
     plan.monetization = [
@@ -586,7 +586,7 @@ print("[${plan.name}] Client ready. Press E or click the button to ${action}!")`
       `Dev product: Cash Bundle (79 Robux) — quick catch-up for new players.`,
       `Gamepass: VIP Area (249 Robux) — exclusive room/gear for status.`
     ];
-    plan.tags = ['Tycoon', 'Upgrades', 'Cash', 'Rebirths'];
+    plan.tags = ['Tycoon', 'Upgrades', 'Cash', 'Prestiges'];
 
     plan.serverScript = `-- ServerScriptService/TycoonServer.lua
 -- ${plan.name} | Tycoon core server
@@ -612,10 +612,10 @@ end
 
 local CollectEvent = makeRemote("Collect")
 local UpgradeEvent = makeRemote("Upgrade")
-local RebirthEvent = makeRemote("Rebirth")
+local PrestigeEvent = makeRemote("Prestige")
 local UpdateEvent  = makeRemote("Update")
 
-local DEFAULTS = { Cash = 0, IncomeLevel = 1, Rebirths = 0, Multiplier = 1 }
+local DEFAULTS = { Cash = 0, IncomeLevel = 1, Prestiges = 0, Multiplier = 1 }
 
 local function incomePerTick(data)
 \treturn math.floor(5 * data.IncomeLevel * data.Multiplier)
@@ -625,8 +625,8 @@ local function upgradeCost(data)
 \treturn math.floor(50 * (data.IncomeLevel ^ 1.5))
 end
 
-local function rebirthCost(data)
-\treturn math.floor(5000 * ((data.Rebirths + 1) ^ 1.7))
+local function prestigeCost(data)
+\treturn math.floor(5000 * ((data.Prestiges + 1) ^ 1.7))
 end
 
 local function loadData(player)
@@ -657,8 +657,8 @@ local function setupLeaderstats(player, data)
 \tcash.Parent = ls
 
 \tlocal reb = Instance.new("IntValue")
-\treb.Name = "Rebirths"
-\treb.Value = data.Rebirths
+\treb.Name = "Prestiges"
+\treb.Value = data.Prestiges
 \treb.Parent = ls
 end
 
@@ -668,22 +668,22 @@ local function sync(player)
 \tlocal ls = player:FindFirstChild("leaderstats")
 \tif ls then
 \t\tls.Cash.Value = data.Cash
-\t\tls.Rebirths.Value = data.Rebirths
+\t\tls.Prestiges.Value = data.Prestiges
 \tend
 \tUpdateEvent:FireClient(player, {
 \t\tCash = data.Cash,
 \t\tIncomeLevel = data.IncomeLevel,
-\t\tRebirths = data.Rebirths,
+\t\tPrestiges = data.Prestiges,
 \t\tMultiplier = data.Multiplier,
 \t\tIncomePerTick = incomePerTick(data),
 \t\tUpgradeCost = upgradeCost(data),
-\t\tRebirthCost = rebirthCost(data),
+\t\tPrestigeCost = prestigeCost(data),
 \t})
 end
 
 Players.PlayerAdded:Connect(function(player)
 \tlocal data = loadData(player)
-\tdata.Multiplier = 1 + (data.Rebirths * 0.5)
+\tdata.Multiplier = 1 + (data.Prestiges * 0.5)
 \tsession[player] = data
 \tsetupLeaderstats(player, data)
 \ttask.delay(1, function() if player.Parent then sync(player) end end)
@@ -714,16 +714,16 @@ UpgradeEvent.OnServerEvent:Connect(function(player)
 \tsync(player)
 end)
 
-RebirthEvent.OnServerEvent:Connect(function(player)
+PrestigeEvent.OnServerEvent:Connect(function(player)
 \tlocal data = session[player]
 \tif not data then return end
-\tlocal cost = rebirthCost(data)
+\tlocal cost = prestigeCost(data)
 \tif data.Cash < cost then
-\t\tUpdateEvent:FireClient(player, { Error = "Need $" .. cost .. " to rebirth!" })
+\t\tUpdateEvent:FireClient(player, { Error = "Need $" .. cost .. " to prestige!" })
 \t\treturn
 \tend
-\tdata.Rebirths = data.Rebirths + 1
-\tdata.Multiplier = 1 + (data.Rebirths * 0.5)
+\tdata.Prestiges = data.Prestiges + 1
+\tdata.Multiplier = 1 + (data.Prestiges * 0.5)
 \tdata.Cash = 0
 \tdata.IncomeLevel = 1
 \tsync(player)
@@ -770,10 +770,10 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local CollectEvent = remotes:WaitForChild("Collect")
 local UpgradeEvent = remotes:WaitForChild("Upgrade")
-local RebirthEvent = remotes:WaitForChild("Rebirth")
+local PrestigeEvent = remotes:WaitForChild("Prestige")
 local UpdateEvent  = remotes:WaitForChild("Update")
 
-local state = { Cash = 0, IncomeLevel = 1, Rebirths = 0, Multiplier = 1, IncomePerTick = 5, UpgradeCost = 50, RebirthCost = 5000 }
+local state = { Cash = 0, IncomeLevel = 1, Prestiges = 0, Multiplier = 1, IncomePerTick = 5, UpgradeCost = 50, PrestigeCost = 5000 }
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "TycoonUI"
@@ -829,17 +829,17 @@ end
 
 local collectBtn = makeButton("Collect Cash", 104, Color3.fromRGB(182, 240, 156))
 local upgradeBtn = makeButton("Upgrade ( $50 )", 144, Color3.fromRGB(150, 210, 180))
-local rebirthBtn = makeButton("Rebirth ( $5000 )", 184, Color3.fromRGB(255, 220, 140))
+local prestigeBtn = makeButton("Prestige ( $5000 )", 184, Color3.fromRGB(255, 220, 140))
 
 local function render()
-\tinfo.Text = string.format("Cash: $%d\\nIncome: $%d / tick  |  Level: %d  |  Rebirths: %d", state.Cash, state.IncomePerTick, state.IncomeLevel, state.Rebirths)
+\tinfo.Text = string.format("Cash: $%d\\nIncome: $%d / tick  |  Level: %d  |  Prestiges: %d", state.Cash, state.IncomePerTick, state.IncomeLevel, state.Prestiges)
 \tupgradeBtn.Text = string.format("Upgrade ( $%d )", state.UpgradeCost)
-\trebirthBtn.Text = string.format("Rebirth ( $%d )", state.RebirthCost)
+\tprestigeBtn.Text = string.format("Prestige ( $%d )", state.PrestigeCost)
 end
 
 collectBtn.MouseButton1Click:Connect(function() CollectEvent:FireServer() end)
 upgradeBtn.MouseButton1Click:Connect(function() UpgradeEvent:FireServer() end)
-rebirthBtn.MouseButton1Click:Connect(function() RebirthEvent:FireServer() end)
+prestigeBtn.MouseButton1Click:Connect(function() PrestigeEvent:FireServer() end)
 
 UpdateEvent.OnClientEvent:Connect(function(payload)
 \tif typeof(payload) ~= "table" then return end
@@ -1673,7 +1673,7 @@ end)`;
       `Unlock new abilities and areas.`,
       `Fight other players in the arena.`,
       `Earn wins and climb the leaderboard.`,
-      `Rebirth for multipliers and stronger moves.`
+      `Prestige for multipliers and stronger moves.`
     ];
     plan.monetization = [
       `Gamepass: 2x Power (149 Robux).`,
@@ -1686,7 +1686,7 @@ end)`;
   }
 
   function buildActionPlan(plan, currency, action, extraNote) {
-    // Generic but solid server+client script (currency + action + rebirth)
+    // Generic but solid server+client script (currency + action + prestige)
     // Keeps any pitch/hooks/loop/monetization already set on plan.
     if (!plan.tags || plan.tags.length === 0) plan.tags = ['Progression', 'Leaderstats'];
     const safeName = plan.name.replace(/[^A-Za-z0-9]/g, '');
@@ -1715,13 +1715,13 @@ local function makeRemote(name)
 end
 
 local ActionEvent = makeRemote("Action")
-local RebirthEvent = makeRemote("Rebirth")
+local PrestigeEvent = makeRemote("Prestige")
 local UpdateEvent  = makeRemote("Update")
 
-local DEFAULTS = { ${currency} = 0, Rebirths = 0, Multiplier = 1 }
+local DEFAULTS = { ${currency} = 0, Prestiges = 0, Multiplier = 1 }
 
-local function getMultiplier(rebirths) return 1 + (rebirths * 0.5) end
-local function rebirthCost(rebirths) return math.floor(100 * ((rebirths + 1) ^ 1.6)) end
+local function getMultiplier(prestiges) return 1 + (prestiges * 0.5) end
+local function prestigeCost(prestiges) return math.floor(100 * ((prestiges + 1) ^ 1.6)) end
 
 local function loadData(player)
 \tlocal ok, data = pcall(function() return store:GetAsync("Player_" .. player.UserId) end)
@@ -1751,8 +1751,8 @@ local function setupLeaderstats(player, data)
 \tc.Parent = ls
 
 \tlocal r = Instance.new("IntValue")
-\tr.Name = "Rebirths"
-\tr.Value = data.Rebirths
+\tr.Name = "Prestiges"
+\tr.Value = data.Prestiges
 \tr.Parent = ls
 end
 
@@ -1762,19 +1762,19 @@ local function sync(player)
 \tlocal ls = player:FindFirstChild("leaderstats")
 \tif ls then
 \t\tif ls:FindFirstChild("${currency}") then ls["${currency}"].Value = data.${currency} end
-\t\tif ls:FindFirstChild("Rebirths") then ls.Rebirths.Value = data.Rebirths end
+\t\tif ls:FindFirstChild("Prestiges") then ls.Prestiges.Value = data.Prestiges end
 \tend
 \tUpdateEvent:FireClient(player, {
 \t\t${currency} = data.${currency},
-\t\tRebirths = data.Rebirths,
+\t\tPrestiges = data.Prestiges,
 \t\tMultiplier = data.Multiplier,
-\t\tNextRebirthCost = rebirthCost(data.Rebirths),
+\t\tNextPrestigeCost = prestigeCost(data.Prestiges),
 \t})
 end
 
 Players.PlayerAdded:Connect(function(player)
 \tlocal data = loadData(player)
-\tdata.Multiplier = getMultiplier(data.Rebirths)
+\tdata.Multiplier = getMultiplier(data.Prestiges)
 \tsession[player] = data
 \tsetupLeaderstats(player, data)
 \ttask.delay(1, function() if player.Parent then sync(player) end end)
@@ -1796,17 +1796,17 @@ ActionEvent.OnServerEvent:Connect(function(player)
 \tsync(player)
 end)
 
-RebirthEvent.OnServerEvent:Connect(function(player)
+PrestigeEvent.OnServerEvent:Connect(function(player)
 \tlocal data = session[player]
 \tif not data then return end
-\tlocal cost = rebirthCost(data.Rebirths)
+\tlocal cost = prestigeCost(data.Prestiges)
 \tif data.${currency} < cost then
-\t\tUpdateEvent:FireClient(player, { Error = "Need " .. cost .. " ${currency.toLowerCase()} to rebirth!" })
+\t\tUpdateEvent:FireClient(player, { Error = "Need " .. cost .. " ${currency.toLowerCase()} to prestige!" })
 \t\treturn
 \tend
-\tdata.Rebirths += 1
+\tdata.Prestiges += 1
 \tdata.${currency} = 0
-\tdata.Multiplier = getMultiplier(data.Rebirths)
+\tdata.Multiplier = getMultiplier(data.Prestiges)
 \tsync(player)
 end)
 
@@ -1839,10 +1839,10 @@ local playerGui = player:WaitForChild("PlayerGui")
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local ActionEvent = remotes:WaitForChild("Action")
-local RebirthEvent = remotes:WaitForChild("Rebirth")
+local PrestigeEvent = remotes:WaitForChild("Prestige")
 local UpdateEvent = remotes:WaitForChild("Update")
 
-local state = { ${currency} = 0, Rebirths = 0, Multiplier = 1, NextRebirthCost = 100 }
+local state = { ${currency} = 0, Prestiges = 0, Multiplier = 1, NextPrestigeCost = 100 }
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "${safeName}UI"
@@ -1896,15 +1896,15 @@ local function makeButton(text, y, color)
 end
 
 local actionBtn = makeButton("${actionLabel} (+1)", 100, Color3.fromRGB(182, 240, 156))
-local rebirthBtn = makeButton("Rebirth (cost: 100)", 142, Color3.fromRGB(140, 200, 170))
+local prestigeBtn = makeButton("Prestige (cost: 100)", 142, Color3.fromRGB(140, 200, 170))
 
 local function render()
-\tstatsLabel.Text = string.format("${currency}: %d\\nRebirths: %d (x%.1f multiplier)", state.${currency} or 0, state.Rebirths or 0, state.Multiplier or 1)
-\trebirthBtn.Text = string.format("Rebirth (cost: %d)", state.NextRebirthCost or 100)
+\tstatsLabel.Text = string.format("${currency}: %d\\nPrestiges: %d (x%.1f multiplier)", state.${currency} or 0, state.Prestiges or 0, state.Multiplier or 1)
+\tprestigeBtn.Text = string.format("Prestige (cost: %d)", state.NextPrestigeCost or 100)
 end
 
 actionBtn.MouseButton1Click:Connect(function() ActionEvent:FireServer() end)
-rebirthBtn.MouseButton1Click:Connect(function() RebirthEvent:FireServer() end)
+prestigeBtn.MouseButton1Click:Connect(function() PrestigeEvent:FireServer() end)
 
 UserInputService.InputBegan:Connect(function(input, gp)
 \tif gp then return end
@@ -2100,7 +2100,7 @@ ${buttons}
 
   function getCurrencyName(plan) {
     // try to detect from paid items or script, skipping non-currency fields
-    const ignore = new Set(['Stage','BestTime','Rebirths','Wins','Multiplier','HasDouble','IncomeLevel']);
+    const ignore = new Set(['Stage','BestTime','Prestiges','Wins','Multiplier','HasDouble','IncomeLevel']);
     const defaults = (plan.serverScript || '').match(/DEFAULTS\s*=\s*\{([^}]+)\}/);
     if (defaults) {
       const fields = [...defaults[1].matchAll(/([A-Za-z_][A-Za-z0-9_]*)\s*=/g)].map(x => x[1]);
@@ -2391,11 +2391,11 @@ part({Name="ShopRoof", Size=Vector3.new(26,1,22), Position=Vector3.new(-50,12,-1
 makeSign("UPGRADES", Vector3.new(-50, 8, -19.4), shop)
 addLight(shop, Vector3.new(-50, 9, -10), Color3.fromRGB(255, 220, 150), 2, 25)
 
--- Rebirth shrine
-local shrine = model("RebirthShrine", map)
+-- Prestige shrine
+local shrine = model("PrestigeShrine", map)
 part({Name="ShrineBase", Size=Vector3.new(20,2,20), Position=Vector3.new(50,1,0), Color=Color3.fromRGB(80, 60, 120), Material=Enum.Material.SmoothPlastic, Parent=shrine})
 part({Name="ShrinePillar", Size=Vector3.new(4,14,4), Position=Vector3.new(50,9,0), Color=Color3.fromRGB(140, 110, 200), Material=Enum.Material.Neon, Parent=shrine})
-makeSign("REBIRTH", Vector3.new(50, 7, -9.4), shrine)
+makeSign("PRESTIGE", Vector3.new(50, 7, -9.4), shrine)
 addLight(shrine, Vector3.new(50, 14, 0), Color3.fromRGB(170, 130, 255), 2, 30)
 
 -- Trees
@@ -2724,7 +2724,7 @@ makeSign("${name}", Vector3.new(0, 10, -90), map)
     const idea = cleanIdea(ideaInput.value);
     if (!idea) {
       ideaInput.focus();
-      ideaInput.placeholder = "Try: make a simulator where you hatch pets and rebirth for multipliers...";
+      ideaInput.placeholder = "Try: make a simulator where you hatch pets and prestige for multipliers...";
       shake(ideaInput.closest('.prompt-card'));
       return;
     }
