@@ -209,7 +209,7 @@ export default function GeneratorPage() {
                   <p className="mb-2 text-xs font-semibold text-zinc-400">FILES</p>
                   <div className="space-y-1">
                     {project.files.map((f: any) => (
-                      <button key={f.path} onClick={()=>setSelectedFile(f.path)} className={`block w-full rounded-md px-2 py-1.5 text-left text-[11px] ${selectedFile===f.path?"bg-violet-500/20 text-violet-200":"text-zinc-400 hover:bg-white/5"}`}>
+                      <button key={f.path} onClick={()=>setSelectedFile(f.path)} className={`break-all block w-full rounded-md px-2 py-1.5 text-left text-[11px] ${selectedFile===f.path?"bg-violet-500/20 text-violet-200":"text-zinc-400 hover:bg-white/5"}`}>
                         {f.path}
                       </button>
                     ))}
